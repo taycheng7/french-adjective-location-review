@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>法文副詞形容詞位子</title>
+<meta name="claude:search" content="Interactive French word-order trainer in Traditional Chinese. The reader switches tense, adverb and negation and watches the adverb block slide along the sentence while the adjectives stay put, then practises by tapping the right gap, with missed questions kept for review and a progress bar for each category. A reference section covers adverb placement, BAGS adjectives and adjectives that change meaning. Paris metro blue with pink and mint word blocks. Also: French grammar quiz, 法文語序練習.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1430);--ink:light-dark(#0c1b4d,#eef2ff);--blue:light-dark(#0b3fb3,#12296f);--panel:light-dark(#e4ecff,#182450);--adv:#ff9dbd;--adj:#8fdcb4;--dark:#0c1b4d;--act:light-dark(#0b3fb3,#a9c1ff);--acti:light-dark(#fff,#0c1b4d);--ok:light-dark(#0a6b43,#8fdcb4);--no:light-dark(#b3123f,#ff9dbd);--rule:light-dark(#0c1b4d2e,#eef2ff33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5.4vw,50px);line-height:1.1;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:900}h3{font-size:21px;margin:36px 0 10px}
+h1 span{display:inline-block}nav{display:flex;gap:20px;margin-bottom:20px}nav a{color:inherit;padding:9px 0;font-weight:700}
+button{font:inherit;font-weight:700;min-height:44px;padding:6px 15px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--adv);outline-offset:3px}
+#lab{background:var(--blue);color:#fff}
+#lab button[aria-pressed=true]{background:#fff;color:var(--dark);border-color:#fff}
+#lab .sub{margin-top:10px;max-width:40em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:12px 8px;align-items:start}.ctl>span{padding-top:9px;font-weight:700}
+#line{display:flex;flex-wrap:wrap;gap:18px 6px;align-content:center;min-height:150px;margin:22px 0 14px;padding:20px 0;border-block:3px solid #fff}
+.t{display:grid;justify-items:center;gap:3px;font-size:14px}
+.t b{font-size:clamp(21px,2.5vw,26px);line-height:1.2;font-weight:800;background:#fff;color:var(--dark);padding:8px 9px;border-radius:7px;white-space:nowrap}
+.t.v b{background:#bcd0ff}.t.adv b{background:var(--adv)}.t.adj b{background:var(--adj)}
+#why{font-size:19px;font-weight:700;min-height:1.6em}#gloss{margin-bottom:16px}
+#practice{background:var(--panel)}
+#cats{margin:16px 0 22px}#cats button[aria-pressed=true],.main{background:var(--act);color:var(--acti);border-color:var(--act)}
+#card{background:var(--bg);border-radius:14px;padding:clamp(18px,3.5vw,36px);min-height:390px}
+.top{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.bar{height:8px;border-radius:4px;background:var(--panel);margin:8px 0 24px}.bar i{display:block;height:100%;border-radius:4px;background:var(--act)}
+.word{display:inline-block;background:var(--adv);color:var(--dark);font-weight:800;font-size:24px;padding:5px 14px;border-radius:7px}.word.adj{background:var(--adj)}
+.sent{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;font-size:clamp(21px,3vw,28px);font-weight:700;margin:20px 0}
+.gap{width:54px;border-style:dashed;padding:0}.gap:hover{background:var(--panel)}
+.opts{display:grid;gap:10px;margin:20px 0}.opts button{text-align:start;font-size:18px}
+.opts .good{background:var(--adj);color:var(--dark)}.opts .bad{background:var(--adv);color:var(--dark)}button:disabled{cursor:default}
+#bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;margin-top:14px}#bars b,#bars span{display:block}#bars .bar{background:var(--bg);margin-bottom:18px}#who{font-weight:700;overflow-wrap:anywhere}#note{max-width:44em}#note:empty{display:none}#acts{margin-top:14px}
+.fb{min-height:60px;margin-bottom:16px}.fb b{display:block;font-size:20px}.ok{color:var(--ok)}.no{color:var(--no)}
+table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+mark{padding:1px 6px;border-radius:5px;background:var(--adv);color:var(--dark);font-weight:700}mark.a{background:var(--adj)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+.list{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.say{border:0;padding:0 8px;color:var(--act)}
+.bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:12px 0}.bags b{font-size:46px;line-height:1;display:block}
+#rules>.in>h2:not(:first-child){margin-top:64px}
+@media(max-width:700px){#bars{grid-template-columns:minmax(0,1fr);gap:0}.two{grid-template-columns:minmax(0,1fr)}.bags{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{grid-template-columns:minmax(0,1fr);gap:4px}.ctl button{padding:6px 11px;font-size:16px}#line{min-height:260px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<section class="band" id="lab"><div class="in">
+<nav><a href="#lab">實驗室</a><a href="#practice">練習</a><a href="#rules">規則</a></nav>
+<h1><span>副詞會移動，</span><span>形容詞不會</span></h1>
+<p class="sub">換時態，看粉紅色的副詞滑到哪裡。綠色的形容詞一直留在名詞旁邊。</p>
+<div id="line" aria-live="polite"></div>
+<p id="why"></p><p id="gloss"></p>
+<div class="ctl">
+<span>時態</span><div class="row" id="tenses"></div>
+<span>副詞</span><div class="row" id="advs"></div>
+<span>句型</span><div class="row"><button id="neg" aria-pressed="false">否定 ne … pas</button><button id="sayLab" class="voice">唸出來</button></div>
+</div></div></section>
+
+<section class="band" id="practice"><div class="in">
+<h2>練習：這個字放哪裡？</h2>
+<div class="row" id="cats"></div>
+<div id="card"></div>
+<div id="me"><h3>我的進度</h3><p id="sum"></p><div id="bars"></div><p id="who"></p><p id="note" role="status"></p><div class="row" id="acts"></div></div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<h2>副詞的位子</h2>
+<p>動詞只有一個字，副詞放後面。動詞有兩個部分，短副詞放中間。</p>
+<table class="stack"><thead><tr><th>時態</th><th>位子</th><th>例句</th></tr></thead><tbody id="tt"></tbody></table>
+<div class="two"><div><h3>放中間的短副詞</h3><div class="list" id="short"></div></div>
+<div><h3>不放中間的副詞</h3><p>多數 -ment 長副詞放在過去分詞或原形動詞後面（<i>vraiment</i> 例外，放中間）：</p><p>Il a parlé <mark>lentement</mark>.<br>Il va parler <mark>lentement</mark>.</p></div>
+<div><h3>時間、地點副詞</h3><p>hier, demain, ici, tard 通常放後面；hier、demain 也常放句首：</p><p><mark>Hier</mark>, j'ai travaillé.<br>J'ai travaillé <mark>hier</mark>.</p></div>
+<div><h3>否定句：通常在 pas 後面</h3><p>Je ne mange pas <mark>souvent</mark> ici.<br>Je n'ai pas <mark>bien</mark> dormi.<br>Je ne vais pas <mark>bien</mark> dormir.</p></div>
+<div><h3>修飾形容詞或另一個副詞：放前面</h3><p><mark>très</mark> grand<br><mark>trop</mark> vite</p></div></div>
+
+<h2>形容詞的位子</h2>
+<div class="two"><div><h3>大多數放在名詞後面</h3><p>顏色、國籍、形狀和較長的形容詞：</p><p>une voiture <mark class="a">rouge</mark><br>un film <mark class="a">français</mark></p></div>
+<div><h3>放在 être 後面</h3><p>只有 être 隨時態變化：</p><p>現在：Elle est <mark class="a">contente</mark>.<br>過去：Elle était <mark class="a">contente</mark>.<br>未來：Elle sera <mark class="a">contente</mark>.</p></div></div>
+<h3>少數常用的放在名詞前面：BAGS</h3>
+<div class="bags"><div><b>B</b>Beauty 美醜<br>beau, joli</div><div><b>A</b>Age 年齡<br>jeune, vieux, nouveau</div><div><b>G</b>Goodness 好壞<br>bon, mauvais, gentil</div><div><b>S</b>Size 大小<br>grand, petit, gros</div></div>
+<p>une <mark class="a">petite</mark> maison、un <mark class="a">bon</mark> restaurant</p>
+<h3>換位子，意思也會變</h3>
+<table class="stack"><thead><tr><th>形容詞</th><th>名詞前</th><th>名詞後</th></tr></thead><tbody>
+<tr><td><b>ancien</b></td><td>mon <mark class="a">ancien</mark> prof（以前的老師）</td><td>un meuble <mark class="a">ancien</mark>（古老的家具）</td></tr>
+<tr><td><b>cher</b></td><td>mon <mark class="a">cher</mark> ami（親愛的）</td><td>un sac <mark class="a">cher</mark>（昂貴的）</td></tr>
+<tr><td><b>propre</b></td><td>ma <mark class="a">propre</mark> chambre（自己的）</td><td>une chambre <mark class="a">propre</mark>（乾淨的）</td></tr></tbody></table>
+
+<h2>放在一起看</h2>
+<table class="stack"><tbody id="all"></tbody></table>
+</div></section>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const canSay='speechSynthesis' in window;
+const say=t=>{if(!canSay)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('fr'));if(v)u.voice=v;speechSynthesis.speak(u)};
+if(!canSay)document.querySelectorAll('.voice').forEach(b=>b.hidden=true);
+
+/* ---------- 實驗室 ---------- */
+const T=[['pres','現在式'],['pc','過去式 passé composé'],['imp','過去式 imparfait'],['fs','未來式 futur simple'],['fp','近未來 futur proche']];
+const V={manger:{pres:'mange',pc:'mangé',imp:'mangeais',fs:'mangerai'},dormir:{pres:'dors',pc:'dormi',imp:'dormais',fs:'dormirai'},travailler:{pres:'travaille',pc:'travaillé',imp:'travaillais',fs:'travaillerai'},parler:{pres:'parle',pc:'parlé',imp:'parlais',fs:'parlerai'}};
+const resto=['dans un','petit','restaurant','français'];
+// 副詞: [動詞, 是否短副詞, 地點片語, 中文]
+const A={souvent:['manger',1,resto,'常在法國小餐廳吃飯'],bien:['dormir',1,['dans une','grande','chambre','calme'],'在安靜的大房間睡得好'],mal:['dormir',1,['dans une','petite','chambre','bruyante'],'在吵鬧的小房間睡不好'],toujours:['manger',1,resto,'總是在法國小餐廳吃飯'],beaucoup:['travailler',1,['dans un','petit','bureau','moderne'],'在現代化的小辦公室做很多工作'],lentement:['parler',0,['avec un','jeune','prof','français'],'跟年輕的法國老師慢慢說話'],tard:['travailler',0,['dans un','petit','bureau','moderne'],'在現代化的小辦公室工作到很晚']};
+let S={t:'pres',a:'souvent',n:false};
+function build(){
+  const [vb,short,pl]=A[S.a],f=V[vb],o=[],add=(k,w,l,c='')=>o.push({k,w,l,c});
+  const two=S.t==='pc'||S.t==='fp',first=S.t==='pc'?'ai':S.t==='fp'?'vais':f[S.t];
+  add('s',S.t==='pc'&&!S.n?"J'":'Je','主詞');
+  if(S.n)add('ne',S.t==='pc'?"n'":'ne','否定');
+  add('v',first,S.t==='pc'?'助動詞':S.t==='fp'?'aller':'動詞','v');
+  if(S.n)add('pas','pas','否定');
+  const adv=()=>add('adv',S.a,'副詞','adv');
+  if(two&&short)adv();
+  if(two)add('v2',S.t==='pc'?f.pc:vb,S.t==='pc'?'過去分詞':'原形動詞','v');
+  if(!(two&&short))adv();
+  add('p',pl[0],'介系詞＋冠詞');add('a1',pl[1],'形容詞','adj');add('n',pl[2],'名詞');add('a2',pl[3],'形容詞','adj');
+  return o;
+}
+const join=o=>o.map(x=>x.w).join(' ').replace(/' /g,"'")+'.';
+function why(){
+  const s=A[S.a][1],two=S.t==='pc'||S.t==='fp',p=S.n?'，並在 pas 後面':'';
+  if(!two)return `動詞只有一個字，${S.a} 放在動詞後面${p}。`;
+  if(s)return `動詞有兩個部分，短副詞 ${S.a} 放在${S.t==='pc'?'助動詞和過去分詞':'aller 和原形動詞'}中間${p}。`;
+  return `${S.a} 是 ${S.a==='tard'?'時間副詞':'-ment 長副詞'}，不放中間，放在${S.t==='pc'?'過去分詞':'原形動詞'}後面。`;
+}
+function drawLab(){
+  const L=$('line'),old={};L.querySelectorAll('.t').forEach(e=>old[e.dataset.k]=e.getBoundingClientRect());
+  L.innerHTML=build().map(x=>`<div class="t ${x.c}" data-k="${x.k}"><b lang="fr">${x.w}</b>${x.l}</div>`).join('');
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)L.querySelectorAll('.t').forEach(e=>{const o=old[e.dataset.k],r=e.getBoundingClientRect();
+    if(o){if(o.left!==r.left||o.top!==r.top)e.animate([{transform:`translate(${o.left-r.left}px,${o.top-r.top}px)`},{transform:'none'}],{duration:e.dataset.k==='adv'?650:350,easing:'cubic-bezier(.3,1.2,.5,1)'})}
+    else if(Object.keys(old).length)e.animate([{opacity:0},{opacity:1}],400)});
+  $('why').textContent=why();$('gloss').textContent='基本意思：'+A[S.a][3]+(S.n?'（這裡是否定）':'');
+  $('tenses').innerHTML=T.map(([k,n])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${k===S.t}">${n}</button>`).join('');
+  $('advs').innerHTML=Object.keys(A).map(k=>`<button id="a-${k}" data-a="${k}" aria-pressed="${k===S.a}" lang="fr">${k}</button>`).join('');
+  $('neg').setAttribute('aria-pressed',S.n);
+}
+$('lab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='sayLab')return say(join(build()));
+  if(b.dataset.t)S.t=b.dataset.t;else if(b.dataset.a)S.a=b.dataset.a;else S.n=!S.n;
+  drawLab();$(b.id).focus({preventScroll:true})});
+
+/* ---------- 練習題 ----------
+   id 固定不變，雲端紀錄靠它對應題目。新題用新編號，不要重用舊的。
+   填空: c 類別, w 要放的字, s 句子（| 錯的空格, * 對的空格）, z 中文, y 解釋
+   選擇: q 題目, o 選項（第一個是正解）, y 解釋 */
+const Q=[
+{id:'adv-01',c:'adv',w:'souvent',s:'Je | mange * ici.',z:'我常在這裡吃',y:'現在式的動詞只有一個字，副詞放後面。'},
+{id:'adv-02',c:'adv',w:'bien',s:"| J'ai * dormi |.",z:'我睡得很好',y:'短副詞放在助動詞和過去分詞中間。'},
+{id:'adv-03',c:'adv',w:'souvent',s:'Je | mangeais * ici.',z:'我以前常在這裡吃',y:'imparfait 的動詞只有一個字，副詞放後面。'},
+{id:'adv-04',c:'adv',w:'bien',s:'Je | mangerai *.',z:'我會好好吃',y:'futur simple 的動詞只有一個字，副詞放後面。'},
+{id:'adv-05',c:'adv',w:'bien',s:'Je | vais * dormir |.',z:'我會好好睡',y:'短副詞放在 aller 和原形動詞中間。'},
+{id:'adv-06',c:'adv',w:'déjà',s:"| J'ai * mangé.",z:'我已經吃了',y:'déjà 是短副詞，放在助動詞後面、過去分詞前面。'},
+{id:'adv-07',c:'adv',w:'mal',s:'Elle | a * dormi |.',z:'她睡得不好',y:'mal 是短副詞，放中間。'},
+{id:'adv-08',c:'adv',w:'trop',s:'Il | a * mangé.',z:'他吃太多了',y:'trop 是短副詞，放中間。'},
+{id:'adv-09',c:'adv',w:'beaucoup',s:'Nous | allons * travailler.',z:'我們會做很多工作',y:'beaucoup 放在 aller 和原形動詞中間。'},
+{id:'adv-10',c:'adv',w:'presque',s:"| J'ai * fini |.",z:'我幾乎做完了',y:'presque 是短副詞，放中間。'},
+{id:'adv-11',c:'adv',w:'vraiment',s:"Elle | a * aimé ce film.",z:'她真的很喜歡這部電影',y:'vraiment 雖然是 -ment 結尾，但常放中間。'},
+{id:'adv-12',c:'adv',w:'lentement',s:'Il | a parlé *.',z:'他說得很慢',y:'-ment 長副詞放在過去分詞後面。'},
+{id:'adv-13',c:'adv',w:'lentement',s:'Il | va parler *.',z:'他會慢慢說',y:'-ment 長副詞放在原形動詞後面。'},
+{id:'adv-14',c:'adv',w:'hier',s:"* j'ai | travaillé *.",z:'我昨天工作了',y:'時間副詞 hier 可以放句首，也可以放後面，兩個都對。'},
+{id:'adv-15',c:'adv',w:'tard',s:"| J'ai | travaillé *.",z:'我工作到很晚',y:'tard 是時間副詞，不放中間。'},
+{id:'adv-16',c:'adv',w:'ici',s:'Il | va | manger *.',z:'他要在這裡吃',y:'ici 是地點副詞，不放中間。'},
+{id:'adv-17',c:'adv',w:'souvent',s:'Je | ne | mange | pas * ici.',z:'我不常在這裡吃',y:'否定句裡，副詞通常在 pas 後面。'},
+{id:'adv-18',c:'adv',w:'bien',s:"Je | n'ai | pas * dormi |.",z:'我沒睡好',y:'副詞在 pas 後面，也在過去分詞前面。'},
+{id:'adv-19',c:'adv',w:'bien',s:'Je | ne vais | pas * dormir |.',z:'我不會睡得好',y:'副詞在 pas 後面，也在原形動詞前面。'},
+{id:'adv-20',c:'adv',w:'très',s:'Il | est * grand |.',z:'他很高',y:'修飾形容詞時，副詞放在它前面。'},
+{id:'adv-21',c:'adv',w:'trop',s:'Tu | parles * vite |.',z:'你說得太快',y:'修飾另一個副詞時，放在它前面。'},
+{id:'adj-01',c:'adj',w:'rouge',s:'une | voiture *',z:'一輛紅色的車',y:'顏色放在名詞後面。'},
+{id:'adj-02',c:'adj',w:'français',s:'un | film *',z:'一部法國電影',y:'國籍放在名詞後面。'},
+{id:'adj-03',c:'adj',w:'ronde',s:'une | table *',z:'一張圓桌',y:'形狀放在名詞後面。'},
+{id:'adj-04',c:'adj',w:'intelligente',s:'une | étudiante *',z:'一位聰明的學生',y:'較長的形容詞通常放在名詞後面。'},
+{id:'adj-05',c:'adj',w:'petite',s:'une * maison |',z:'一間小房子',y:'BAGS 的 S：大小放前面。'},
+{id:'adj-06',c:'adj',w:'bon',s:'un * restaurant |',z:'一家好餐廳',y:'BAGS 的 G：好壞放前面。'},
+{id:'adj-07',c:'adj',w:'jolie',s:'une * robe |',z:'一件漂亮的洋裝',y:'BAGS 的 B：美醜放前面。'},
+{id:'adj-08',c:'adj',w:'nouveau',s:'un * professeur |',z:'一位新老師',y:'BAGS 的 A：年齡、新舊放前面。'},
+{id:'adj-09',c:'adj',w:'vieux',s:'un * livre |',z:'一本舊書',y:'BAGS 的 A：年齡、新舊放前面。'},
+{id:'adj-10',c:'adj',w:'gros',s:'un * chat |',z:'一隻胖貓',y:'BAGS 的 S：大小放前面。'},
+{id:'adj-11',c:'adj',w:'petit',s:'un * restaurant | français |',z:'一家法國小餐廳',y:'petit 屬於 BAGS 放前面，français 是國籍放後面。'},
+{id:'adj-12',c:'adj',w:'contente',s:'Elle | sera *.',z:'她會很高興',y:'形容詞在 être 後面，只有 être 隨時態變化。'},
+{id:'adj-13',c:'adj',w:'ancien',s:'mon * prof |',z:'我以前的老師',y:'ancien 在名詞前是「以前的」，在名詞後是「古老的」。'},
+{id:'adj-14',c:'adj',w:'ancien',s:'un | meuble *',z:'一件古老的家具',y:'ancien 在名詞後是「古老的」。'},
+{id:'adj-15',c:'adj',w:'cher',s:'un | sac *',z:'一個昂貴的包包',y:'cher 在名詞後是「昂貴的」，在名詞前是「親愛的」。'},
+{id:'adj-16',c:'adj',w:'cher',s:'mon * ami |',z:'我親愛的朋友',y:'cher 在名詞前是「親愛的」。'},
+{id:'adj-17',c:'adj',w:'propre',s:'une | chambre *',z:'一間乾淨的房間',y:'propre 在名詞後是「乾淨的」。'},
+{id:'adj-18',c:'adj',w:'propre',s:'ma * chambre |',z:'我自己的房間',y:'propre 在名詞前是「自己的」。'},
+{id:'mix-01',c:'mix',q:'改成 passé composé：Je dors bien.',o:["J'ai bien dormi.","Je bien ai dormi.","Bien j'ai dormi."],y:'bien 從動詞後面移到兩個動詞部分中間。'},
+{id:'mix-02',c:'mix',q:'改成 futur proche：Je dors mal.',o:['Je vais mal dormir.','Je mal vais dormir.','Mal je vais dormir.'],y:'mal 放在 aller 和原形動詞中間。'},
+{id:'mix-03',c:'mix',q:"改成 imparfait：J'ai souvent mangé ici.",o:['Je mangeais souvent ici.','Je souvent mangeais ici.',"J'ai souvent mangeais ici."],y:'動詞變回一個字，souvent 回到動詞後面。'},
+{id:'mix-04',c:'mix',q:'改成 passé composé：Il travaille tard.',o:['Il a travaillé tard.','Il a tard travaillé.','Il tard a travaillé.'],y:'tard 是時間副詞，不放中間。'},
+{id:'mix-05',c:'mix',q:"改成否定：J'ai bien mangé.",o:["Je n'ai pas bien mangé.","Je n'ai bien pas mangé.","Je bien n'ai pas mangé."],y:'bien 在 pas 後面、過去分詞前面。'},
+{id:'mix-06',c:'mix',q:'改成 futur simple：Elle est contente.',o:['Elle sera contente.','Elle contente sera.','Elle va contente.'],y:'只有 être 改變，contente 留在原位。'},
+{id:'mix-07',c:'mix',q:'改成 passé composé：Je mange souvent dans un petit restaurant français.',o:["J'ai souvent mangé dans un petit restaurant français.","J'ai souvent mangé dans un français restaurant petit.","Je souvent ai mangé dans un petit restaurant français."],y:'souvent 移到中間，petit 和 français 都不動。'},
+{id:'mix-08',c:'mix',q:'「mon ancien prof」是什麼意思？',o:['我以前的老師','我年紀很大的老師','研究古代的老師'],y:'ancien 在名詞前面是「以前的」。'},
+{id:'mix-09',c:'mix',q:'「ma propre chambre」是什麼意思？',o:['我自己的房間','我乾淨的房間','我適合的房間'],y:'propre 在名詞前面是「自己的」。'}];
+const C=[['all','全部'],['adv','副詞'],['adj','形容詞'],['mix','換時態與意思'],['miss','錯題']];
+/* ---------- 進度 ----------
+   P[題目 id]={n 做過幾次, ok 答對幾次, last 最近一次對不對}
+   沒登入：存在 localStorage。登入後：每一答先進 queue，再送到 Supabase 的 answers。 */
+const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const LOCAL='fr-position-progress',OLD='fr-position-miss',isQ=i=>Q.some(q=>q.id===i);
+function readLocal(){const p={};for(const [i,v] of Object.entries(rd(LOCAL,{})||{}))if(isQ(i)&&v)p[i]={n:+v.n||0,ok:+v.ok||0,last:!!v.last};
+  const old=rd(OLD,[]);if(Array.isArray(old))for(const t of old){const q=Q.find(q=>(q.q||q.w+'/'+q.s)===t);if(q&&!p[q.id])p[q.id]={n:1,ok:0,last:false}}
+  return p}
+let P=readLocal();
+const bump=(i,ok)=>{const p=P[i]||={n:0,ok:0,last:false};p.n++;p.ok+=ok?1:0;p.last=ok};
+const saveLocal=()=>{wr(LOCAL,P);try{localStorage.removeItem(OLD)}catch{}};
+const miss=()=>Q.filter(q=>P[q.id]&&!P[q.id].last).map(q=>q.id);
+
+const cfg=window.FR_CLOUD,cloud=!!(cfg?.url&&cfg?.key);
+let sb=null,user=null,ready=!cloud,early=[],state='',ask=false,job=Promise.resolve();
+const mem={},qk=u=>'fr-position-queue-'+u;
+const getQ=u=>rd(qk(u),null)??mem[u]??[],setQ=(u,v)=>{mem[u]=v;wr(qk(u),v)};
+const run=f=>job=job.then(f).catch(e=>{console.error(e);state='err'}).then(()=>{drawMe();drawCats()});
+async function flush(u){for(const x of getQ(u)){if(user?.id!==u)return;
+  const {error}=await sb.from('answers').upsert(x,{onConflict:'id',ignoreDuplicates:true});if(error)throw error;
+  setQ(u,getQ(u).filter(y=>y.id!==x.id))}}
+async function load(u){await flush(u);const {data,error}=await sb.from('my_progress').select('*');if(error)throw error;
+  if(user?.id!==u)return;P={};for(const r of data)if(isQ(r.question_id))P[r.question_id]={n:r.tries,ok:r.right_count,last:r.last_correct};
+  getQ(u).forEach(x=>bump(x.question_id,x.correct))}
+const sync=()=>{const u=user?.id;if(!u)return;state='load';drawMe();run(async()=>{await load(u);if(user?.id===u)state=''})};
+function record(i,ok){bump(i,ok);const x={id:crypto.randomUUID?.()??'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)),question_id:i,correct:ok};
+  if(!ready)early.push(x);else if(user){const u=user.id;setQ(u,[...getQ(u),x]);run(async()=>{await flush(u);if(state==='err')await load(u),state=''})}else saveLocal()}
+function setUser(s){if(ready&&s?.id===user?.id)return;ready=true;user=s;ask=false;
+  if(user){const u=user.id;if(early.length)setQ(u,[...getQ(u),...early]);P={};sync()}
+  else{P=readLocal();early.forEach(x=>bump(x.question_id,x.correct));if(early.length)saveLocal();if(state!=='login')state=''}
+  early=[];drawMe();drawCats()}
+function connect(){
+  if(/[?#&]error=/.test(location.search+location.hash)){state='login';history.replaceState(null,'',location.pathname)}
+  const go=()=>{sb=window.supabase.createClient(cfg.url,cfg.key);sb.auth.onAuthStateChange((e,s)=>setTimeout(()=>setUser(s?.user??null),0))};
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+  s.integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';s.crossOrigin='anonymous';
+  s.onload=()=>{try{go()}catch(e){console.error(e);setUser(null);state='down';drawMe()}};s.onerror=()=>{setUser(null);state='down';drawMe()};document.head.append(s)}
+function drawMe(){
+  const tot=Object.values(P).reduce((a,p)=>[a[0]+p.n,a[1]+p.ok],[0,0]);
+  $('sum').textContent=state==='load'||!ready?'正在讀取紀錄…':tot[0]?`總共作答 ${tot[0]} 次，正確率 ${Math.round(tot[1]/tot[0]*100)}%。`:'還沒有紀錄，做一題就會出現。';
+  $('bars').innerHTML=C.slice(1,4).map(([k,n])=>{const a=Q.filter(q=>q.c===k),d=a.filter(q=>P[q.id]),g=d.filter(q=>P[q.id].last);
+    return `<div><b>${n}</b><span>答對 ${g.length} 題，做過 ${d.length} / ${a.length} 題</span><div class="bar"><i style="width:${g.length/a.length*100}%"></i></div></div>`}).join('');
+  const wv=/\bLine\/|FBAN|FBAV|Instagram/.test(navigator.userAgent),has=tot[0]>0;
+  $('who').textContent=!cloud?'紀錄只存在這個瀏覽器。':!ready?'':user?`已登入：${user.email||user.user_metadata?.name||''}`:'還沒登入，紀錄只存在這個瀏覽器。登入後換裝置也看得到。';
+  $('note').textContent=state==='err'?'雲端紀錄連不上。新的作答先留在這台裝置，連上後會自動補傳。':state==='login'?'登入沒有完成，請再試一次。':state==='down'?'登入功能載入失敗，重新整理頁面再試。現在仍可練習。':
+    cloud&&ready&&!user?(wv?'這個 App 內建的瀏覽器不能用 Google 登入，請改用 Safari 或 Chrome 打開。':'登入後會儲存你的 Google 名稱、email、頭像網址、作答結果和時間。同學看不到你的紀錄，網站管理者看得到。'):'';
+  $('acts').innerHTML=[cloud&&ready&&!user&&!wv&&sb?'<button class="main" id="login">用 Google 登入</button>':'',state==='err'?'<button id="retry">重試</button>':'',
+    user?'<button id="logout">登出</button>':'',has?(ask?'<button id="wipe">確定刪除，無法復原</button><button id="keep">取消</button>':'<button id="askWipe">刪除我的作答紀錄</button>'):''].join('')}
+$('me').addEventListener('click',async e=>{const i=e.target.closest('button')?.id;if(!i)return;
+  if(i==='login'){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){state='login';drawMe()}}
+  if(i==='retry')sync();
+  if(i==='logout'){const {error}=await sb.auth.signOut({scope:'local'});if(error){state='err';drawMe()}}
+  if(i==='askWipe'||i==='keep'){ask=i==='askWipe';drawMe();$(ask?'keep':'askWipe').focus()}
+  if(i==='wipe'){ask=false;if(!user){P={};saveLocal();drawMe();drawCats();return}
+    const u=user.id;run(async()=>{const {error}=await sb.from('answers').delete().eq('user_id',u);if(error)throw error;setQ(u,[]);if(user?.id===u)P={}})}});
+addEventListener('online',()=>{if(state==='err')sync()});
+const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let G;
+function start(c){const pool=Q.filter(q=>c==='all'||(c==='miss'?miss().includes(q.id):q.c===c));
+  G={c,ids:mixup(pool).slice(0,10).map(q=>q.id),i:0,ok:0,pick:null,ord:mixup([0,1,2])}}
+const cur=()=>Q.find(q=>q.id===G.ids[G.i]);
+const gaps=q=>q.s.match(/[|*]/g);
+function filled(q,g){let n=-1;const first=g===0&&/^[|*]/.test(q.s);
+  let s=q.s.replace(/[|*]/g,()=>++n===g?(first?q.w[0].toUpperCase()+q.w.slice(1)+',':q.w):'').replace(/\s+/g,' ').replace(/ \./g,'.').trim();
+  return first?s:/\.$/.test(s)?s[0].toUpperCase()+s.slice(1):s}
+function drawCats(){$('cats').innerHTML=C.map(([k,n])=>`<button id="c-${k}" data-c="${k}" aria-pressed="${k===G.c}">${n}${k==='miss'?` ${miss().length}`:''}</button>`).join('')}
+function drawQ(){drawCats();const K=$('card');
+  if(!G.ids.length){K.innerHTML='<h3 style="margin-top:0">目前沒有錯題</h3><p>答錯的題目會留在這裡，答對後就會移除。</p><p style="margin-top:20px"><button class="main" id="again" data-go="all">練習全部題目</button></p>';return}
+  if(G.i>=G.ids.length){K.innerHTML=`<h3 style="margin-top:0">這一輪完成</h3><p style="font-size:64px;line-height:1.2;font-weight:800">${G.ok} / ${G.ids.length}</p><p>${G.ok===G.ids.length?'全部答對。':'答錯的題目已放進「錯題」。'}</p><p class="row" style="margin-top:20px"><button class="main" id="again" data-go="${G.c}">再來一輪</button>${miss().length&&G.c!=='miss'?'<button id="goMiss" data-go="miss">練習錯題</button>':''}</p>`;return}
+  const q=cur(),done=G.pick!==null,right=done&&(q.q?G.pick===0:gaps(q)[G.pick]==='*');let body,ans;
+  if(q.q){ans=q.o[0];body=`<p style="font-size:20px;font-weight:700">${q.q}</p><div class="opts">${G.ord.map(i=>`<button id="o${i}" data-p="${i}" ${done?'disabled':''} class="${done&&i===0?'good':done&&i===G.pick?'bad':''}">${q.o[i]}</button>`).join('')}</div>`}
+  else{const gs=gaps(q);ans=filled(q,done&&right?G.pick:gs.lastIndexOf('*'));let n=-1;const adj=q.c==='adj'?'adj':'';
+    body=`<p class="row">把 <span class="word ${adj}" lang="fr">${q.w}</span> 放進正確的空格</p><p style="margin-top:8px">${q.z}</p><div class="sent" lang="fr">${done?`<span>${ans.replace(new RegExp('(^|[ \'])('+q.w+')(?=[ ,.]|$)','i'),`$1<mark class="${adj?'a':''}">$2</mark>`)}</span>`:q.s.split(/([|*])/).filter(x=>x.trim()).map(x=>/[|*]/.test(x)?`<button class="gap" id="g${++n}" data-p="${n}" aria-label="第 ${n+1} 個空格">＋</button>`:`<span>${x.trim()}</span>`).join('')}</div>`}
+  K.innerHTML=`<div class="top"><span>第 ${G.i+1} 題，共 ${G.ids.length} 題</span><span>答對 ${G.ok}</span></div><div class="bar"><i style="width:${(G.i+done)/G.ids.length*100}%"></i></div>${body}<div class="fb" role="status">${done?`<b class="${right?'ok':'no'}">${right?'答對了':q.q?'不對，正解是標成綠色的選項':'位子不對，正確的句子在上面'}</b>${q.y}`:''}</div>${done?`<div class="row"><button class="main" id="next">${G.i+1<G.ids.length?'下一題':'看結果'}</button>${canSay&&/^[\x00-\u024f]+$/.test(ans)?'<button id="sayQ">唸出來</button>':''}</div>`:''}`;
+  K.dataset.ans=ans;
+}
+$('practice').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c||b.dataset.go){start(b.dataset.c||b.dataset.go);drawQ();if(b.dataset.c)$(b.id).focus({preventScroll:true});return}
+  if(b.id==='sayQ')return say($('card').dataset.ans);
+  if(b.id==='next'){G.i++;G.pick=null;G.ord=mixup([0,1,2]);return drawQ()}
+  if(b.dataset.p&&G.pick===null){const q=cur();G.pick=+b.dataset.p;const ok=q.q?G.pick===0:gaps(q)[G.pick]==='*';
+    if(ok)G.ok++;record(q.id,ok);drawMe();drawQ();$('next').focus({preventScroll:true})}});
+
+/* ---------- 規則 ---------- */
+const m=s=>s.replace(/\[(.+?)\]/g,'<mark>$1</mark>').replace(/\{(.+?)\}/g,'<mark class="a">$1</mark>');
+const row=(a,s,z)=>`<td lang="fr">${m(s)}${z?`（${z}）`:''}${canSay?` <button class="say" data-say="${s.replace(/[\[\]{}]/g,'')}" aria-label="唸出例句">唸</button>`:''}</td>`;
+$('tt').innerHTML=[['現在式','動詞後面','Je mange [souvent] ici.','我常在這裡吃'],['過去式 passé composé','短副詞：助動詞和過去分詞中間',"J'ai [bien] dormi.",'我睡得很好'],['過去式 imparfait','動詞後面','Je mangeais [souvent] ici.','我以前常在這裡吃'],['未來式 futur simple','動詞後面','Je mangerai [bien].','我會好好吃'],['近未來 futur proche','短副詞：aller 和原形動詞中間','Je vais [bien] dormir.','我會好好睡']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>${row(0,r[2],r[3])}</tr>`).join('');
+$('all').innerHTML=[['現在','Je mange [souvent] dans un {petit} restaurant {français}.'],['過去',"J'ai [souvent] mangé dans un {petit} restaurant {français}."],['未來','Je mangerai [souvent] dans un {petit} restaurant {français}.']].map(r=>`<tr><td><b>${r[0]}</b></td>${row(0,r[1])}</tr>`).join('');
+$('short').innerHTML='bien mal déjà toujours souvent beaucoup trop assez presque vraiment'.split(' ').map(w=>`<mark lang="fr">${w}</mark>`).join('');
+$('rules').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+const hot=window.claude?.hot;
+const boot=d=>{if(d?.S&&A[d.S.a]&&V.manger&&T.some(t=>t[0]===d.S.t))S=d.S;
+  if(d?.G&&d.G.ids?.every(i=>Q.some(q=>q.id===i)))G=d.G;else start('all');
+  drawLab();drawQ();drawMe();if(cloud)connect()};
+hot?.snapshot?.(()=>({S,G}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>
