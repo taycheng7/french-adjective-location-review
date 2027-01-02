@@ -1,6 +1,6 @@
 # 法文複習 app
 
-用繁體中文解釋的法文練習網頁。不用安裝，雙擊 app 的 HTML 檔就能在瀏覽器打開。
+法文練習網頁，解釋可以切換繁體中文或英文。不用安裝，雙擊 app 的 HTML 檔就能在瀏覽器打開。
 
 ## 檔案
 
@@ -17,6 +17,7 @@
 
 重點：副詞的位子會隨時態改變，形容詞的位子不會。
 
+- **中英切換**：右上角的按鈕可以隨時切換解釋的語言，下次打開會記得。
 - **實驗室**：切換時態、副詞和否定句，看副詞移到哪裡。
 - **練習**：分成副詞、形容詞、換時態與意思三類，每輪最多 10 題。
 - **錯題**：答錯的題目會留下來，答對後移除。
@@ -37,6 +38,8 @@
 | `lab` | 實驗室用的動詞變化和副詞 |
 | `questions` | 48 題題庫 |
 
+中文欄位的英文版放在同名加 `_en` 的欄位，例如 `explanation` 和 `explanation_en`。例句的中英文是 `zh` 和 `en`。
+
 題目有兩種 `type`：
 
 **`placement`**：把 `word` 放進句子。在 `template` 裡，`*` 是正確的空格，`|` 是錯誤的空格。`answers` 列出所有正確的完整句子。
@@ -50,10 +53,12 @@
   "template": "| J'ai * dormi |.",
   "answers": ["J'ai bien dormi."],
   "translation": "我睡得很好",
-  "explanation": "短副詞放在助動詞和過去分詞中間。"
+  "translation_en": "I slept well",
+  "explanation": "短副詞放在助動詞和過去分詞中間。",
+  "explanation_en": "Short adverbs go between the auxiliary and the past participle."
 }
 ```
 
-**`choice`**：選擇題，有 `question`、`options`、`answer` 和 `explanation`。正解固定排在 `options` 的第一個，顯示前請先打亂順序。
+**`choice`**：選擇題，有 `question`、`options`、`answer` 和 `explanation`。選項是中文的題目才有 `options_en` 和 `answer_en`，其他題的選項是法文句子。正解固定排在 `options` 的第一個，顯示前請先打亂順序。
 
 App 不會讀取這個 JSON，題庫直接寫在 HTML 裡。只改 JSON 不會改變 app。

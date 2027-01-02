@@ -1,56 +1,77 @@
 {
   "title": "法文副詞形容詞位子",
+  "title_en": "French adverb and adjective order",
   "languages": {
-    "explanation": "zh-Hant",
+    "explanation": [
+      "zh-Hant",
+      "en"
+    ],
     "target": "fr"
   },
   "key_point": "副詞的位子會隨時態改變，形容詞的位子不會。",
+  "key_point_en": "Adverbs change position with the tense. Adjectives don't.",
   "adverbs": {
     "summary": "動詞只有一個字，副詞放後面。動詞有兩個部分，短副詞放中間。",
+    "summary_en": "If the verb is one word, the adverb goes after it. If the verb has two parts, a short adverb goes between them.",
     "by_tense": [
       {
         "id": "pres",
         "tense": "現在式",
+        "tense_en": "Present",
         "position": "動詞後面",
+        "position_en": "After the verb",
         "example": {
           "fr": "Je mange souvent ici.",
-          "zh": "我常在這裡吃"
+          "zh": "我常在這裡吃",
+          "en": "I often eat here"
         }
       },
       {
         "id": "pc",
         "tense": "過去式 passé composé",
+        "tense_en": "Past: passé composé",
         "position": "短副詞：助動詞和過去分詞中間",
+        "position_en": "Short adverbs: between the auxiliary and the past participle",
         "example": {
           "fr": "J'ai bien dormi.",
-          "zh": "我睡得很好"
+          "zh": "我睡得很好",
+          "en": "I slept well"
         }
       },
       {
         "id": "imp",
         "tense": "過去式 imparfait",
+        "tense_en": "Past: imparfait",
         "position": "動詞後面",
+        "position_en": "After the verb",
         "example": {
           "fr": "Je mangeais souvent ici.",
-          "zh": "我以前常在這裡吃"
+          "zh": "我以前常在這裡吃",
+          "en": "I used to eat here often"
         }
       },
       {
         "id": "fs",
         "tense": "未來式 futur simple",
+        "tense_en": "Future: futur simple",
         "position": "動詞後面",
+        "position_en": "After the verb",
         "example": {
           "fr": "Je mangerai bien.",
-          "zh": "我會好好吃"
+          "zh": "我會好好吃",
+          "en": "I will eat well"
         }
       },
       {
         "id": "fp",
         "tense": "近未來 futur proche",
+        "tense_en": "Near future: futur proche",
         "position": "短副詞：aller 和原形動詞中間",
+        "position_en": "Short adverbs: between aller and the infinitive",
         "example": {
           "fr": "Je vais bien dormir.",
-          "zh": "我會好好睡"
+          "zh": "我會好好睡",
+          "en": "I'm going to sleep well"
         }
       }
     ],
@@ -69,8 +90,11 @@
     "not_in_middle": [
       {
         "kind": "多數 -ment 長副詞",
+        "kind_en": "Most long -ment adverbs",
         "position": "過去分詞或原形動詞後面",
+        "position_en": "After the past participle or infinitive",
         "exception": "vraiment 放中間",
+        "exception_en": "vraiment goes in the middle",
         "examples": [
           "Il a parlé lentement.",
           "Il va parler lentement."
@@ -78,6 +102,7 @@
       },
       {
         "kind": "時間、地點副詞",
+        "kind_en": "Adverbs of time and place",
         "words": [
           "hier",
           "demain",
@@ -85,6 +110,7 @@
           "tard"
         ],
         "position": "通常放後面；hier、demain 也常放句首",
+        "position_en": "Usually after the verb. hier and demain also often start the sentence",
         "examples": [
           "Hier, j'ai travaillé.",
           "J'ai travaillé hier."
@@ -93,6 +119,7 @@
     ],
     "negation": {
       "position": "通常在 pas 後面",
+      "position_en": "Usually after pas",
       "examples": [
         "Je ne mange pas souvent ici.",
         "Je n'ai pas bien dormi.",
@@ -101,6 +128,7 @@
     },
     "modifying_adjective_or_adverb": {
       "position": "放在被修飾的字前面",
+      "position_en": "Before the word it modifies",
       "examples": [
         "très grand",
         "trop vite"
@@ -114,6 +142,12 @@
         "國籍",
         "形狀",
         "較長的形容詞"
+      ],
+      "kinds_en": [
+        "colours",
+        "nationalities",
+        "shapes",
+        "longer adjectives"
       ],
       "examples": [
         "une voiture rouge",
@@ -165,17 +199,21 @@
     },
     "after_etre": {
       "note": "只有 être 隨時態變化",
+      "note_en": "Only être changes with the tense",
       "examples": [
         {
           "tense": "現在",
+          "tense_en": "Present",
           "fr": "Elle est contente."
         },
         {
           "tense": "過去",
+          "tense_en": "Past",
           "fr": "Elle était contente."
         },
         {
           "tense": "未來",
+          "tense_en": "Future",
           "fr": "Elle sera contente."
         }
       ]
@@ -185,33 +223,39 @@
         "word": "ancien",
         "before_noun": {
           "fr": "mon ancien prof",
-          "meaning": "以前的"
+          "meaning": "以前的",
+          "meaning_en": "former"
         },
         "after_noun": {
           "fr": "un meuble ancien",
-          "meaning": "古老的"
+          "meaning": "古老的",
+          "meaning_en": "old, antique"
         }
       },
       {
         "word": "cher",
         "before_noun": {
           "fr": "mon cher ami",
-          "meaning": "親愛的"
+          "meaning": "親愛的",
+          "meaning_en": "dear"
         },
         "after_noun": {
           "fr": "un sac cher",
-          "meaning": "昂貴的"
+          "meaning": "昂貴的",
+          "meaning_en": "expensive"
         }
       },
       {
         "word": "propre",
         "before_noun": {
           "fr": "ma propre chambre",
-          "meaning": "自己的"
+          "meaning": "自己的",
+          "meaning_en": "own"
         },
         "after_noun": {
           "fr": "une chambre propre",
-          "meaning": "乾淨的"
+          "meaning": "乾淨的",
+          "meaning_en": "clean"
         }
       }
     ]
@@ -219,14 +263,17 @@
   "comparison": [
     {
       "tense": "現在",
+      "tense_en": "Present",
       "fr": "Je mange souvent dans un petit restaurant français."
     },
     {
       "tense": "過去",
+      "tense_en": "Past",
       "fr": "J'ai souvent mangé dans un petit restaurant français."
     },
     {
       "tense": "未來",
+      "tense_en": "Future",
       "fr": "Je mangerai souvent dans un petit restaurant français."
     }
   ],
@@ -263,49 +310,56 @@
         "verb": "manger",
         "goes_in_middle": true,
         "phrase": "dans un petit restaurant français",
-        "meaning": "常在法國小餐廳吃飯"
+        "meaning": "常在法國小餐廳吃飯",
+        "meaning_en": "often eat in a small French restaurant"
       },
       {
         "word": "bien",
         "verb": "dormir",
         "goes_in_middle": true,
         "phrase": "dans une grande chambre calme",
-        "meaning": "在安靜的大房間睡得好"
+        "meaning": "在安靜的大房間睡得好",
+        "meaning_en": "sleep well in a big, quiet room"
       },
       {
         "word": "mal",
         "verb": "dormir",
         "goes_in_middle": true,
         "phrase": "dans une petite chambre bruyante",
-        "meaning": "在吵鬧的小房間睡不好"
+        "meaning": "在吵鬧的小房間睡不好",
+        "meaning_en": "sleep badly in a small, noisy room"
       },
       {
         "word": "toujours",
         "verb": "manger",
         "goes_in_middle": true,
         "phrase": "dans un petit restaurant français",
-        "meaning": "總是在法國小餐廳吃飯"
+        "meaning": "總是在法國小餐廳吃飯",
+        "meaning_en": "always eat in a small French restaurant"
       },
       {
         "word": "beaucoup",
         "verb": "travailler",
         "goes_in_middle": true,
         "phrase": "dans un petit bureau moderne",
-        "meaning": "在現代化的小辦公室做很多工作"
+        "meaning": "在現代化的小辦公室做很多工作",
+        "meaning_en": "work a lot in a small, modern office"
       },
       {
         "word": "lentement",
         "verb": "parler",
         "goes_in_middle": false,
         "phrase": "avec un jeune prof français",
-        "meaning": "跟年輕的法國老師慢慢說話"
+        "meaning": "跟年輕的法國老師慢慢說話",
+        "meaning_en": "speak slowly with a young French teacher"
       },
       {
         "word": "tard",
         "verb": "travailler",
         "goes_in_middle": false,
         "phrase": "dans un petit bureau moderne",
-        "meaning": "在現代化的小辦公室工作到很晚"
+        "meaning": "在現代化的小辦公室工作到很晚",
+        "meaning_en": "work late in a small, modern office"
       }
     ]
   },
@@ -320,7 +374,9 @@
         "Je mange souvent ici."
       ],
       "translation": "我常在這裡吃",
-      "explanation": "現在式的動詞只有一個字，副詞放後面。"
+      "translation_en": "I often eat here",
+      "explanation": "現在式的動詞只有一個字，副詞放後面。",
+      "explanation_en": "In the present tense the verb is one word, so the adverb goes after it."
     },
     {
       "id": "adv-02",
@@ -332,7 +388,9 @@
         "J'ai bien dormi."
       ],
       "translation": "我睡得很好",
-      "explanation": "短副詞放在助動詞和過去分詞中間。"
+      "translation_en": "I slept well",
+      "explanation": "短副詞放在助動詞和過去分詞中間。",
+      "explanation_en": "Short adverbs go between the auxiliary and the past participle."
     },
     {
       "id": "adv-03",
@@ -344,7 +402,9 @@
         "Je mangeais souvent ici."
       ],
       "translation": "我以前常在這裡吃",
-      "explanation": "imparfait 的動詞只有一個字，副詞放後面。"
+      "translation_en": "I used to eat here often",
+      "explanation": "imparfait 的動詞只有一個字，副詞放後面。",
+      "explanation_en": "In the imparfait the verb is one word, so the adverb goes after it."
     },
     {
       "id": "adv-04",
@@ -356,7 +416,9 @@
         "Je mangerai bien."
       ],
       "translation": "我會好好吃",
-      "explanation": "futur simple 的動詞只有一個字，副詞放後面。"
+      "translation_en": "I will eat well",
+      "explanation": "futur simple 的動詞只有一個字，副詞放後面。",
+      "explanation_en": "In the futur simple the verb is one word, so the adverb goes after it."
     },
     {
       "id": "adv-05",
@@ -368,7 +430,9 @@
         "Je vais bien dormir."
       ],
       "translation": "我會好好睡",
-      "explanation": "短副詞放在 aller 和原形動詞中間。"
+      "translation_en": "I'm going to sleep well",
+      "explanation": "短副詞放在 aller 和原形動詞中間。",
+      "explanation_en": "Short adverbs go between aller and the infinitive."
     },
     {
       "id": "adv-06",
@@ -380,7 +444,9 @@
         "J'ai déjà mangé."
       ],
       "translation": "我已經吃了",
-      "explanation": "déjà 是短副詞，放在助動詞後面、過去分詞前面。"
+      "translation_en": "I have already eaten",
+      "explanation": "déjà 是短副詞，放在助動詞後面、過去分詞前面。",
+      "explanation_en": "déjà is a short adverb. It goes after the auxiliary and before the past participle."
     },
     {
       "id": "adv-07",
@@ -392,7 +458,9 @@
         "Elle a mal dormi."
       ],
       "translation": "她睡得不好",
-      "explanation": "mal 是短副詞，放中間。"
+      "translation_en": "She slept badly",
+      "explanation": "mal 是短副詞，放中間。",
+      "explanation_en": "mal is a short adverb, so it goes in the middle."
     },
     {
       "id": "adv-08",
@@ -404,7 +472,9 @@
         "Il a trop mangé."
       ],
       "translation": "他吃太多了",
-      "explanation": "trop 是短副詞，放中間。"
+      "translation_en": "He ate too much",
+      "explanation": "trop 是短副詞，放中間。",
+      "explanation_en": "trop is a short adverb, so it goes in the middle."
     },
     {
       "id": "adv-09",
@@ -416,7 +486,9 @@
         "Nous allons beaucoup travailler."
       ],
       "translation": "我們會做很多工作",
-      "explanation": "beaucoup 放在 aller 和原形動詞中間。"
+      "translation_en": "We're going to work a lot",
+      "explanation": "beaucoup 放在 aller 和原形動詞中間。",
+      "explanation_en": "beaucoup goes between aller and the infinitive."
     },
     {
       "id": "adv-10",
@@ -428,7 +500,9 @@
         "J'ai presque fini."
       ],
       "translation": "我幾乎做完了",
-      "explanation": "presque 是短副詞，放中間。"
+      "translation_en": "I've almost finished",
+      "explanation": "presque 是短副詞，放中間。",
+      "explanation_en": "presque is a short adverb, so it goes in the middle."
     },
     {
       "id": "adv-11",
@@ -440,7 +514,9 @@
         "Elle a vraiment aimé ce film."
       ],
       "translation": "她真的很喜歡這部電影",
-      "explanation": "vraiment 雖然是 -ment 結尾，但常放中間。"
+      "translation_en": "She really liked this film",
+      "explanation": "vraiment 雖然是 -ment 結尾，但常放中間。",
+      "explanation_en": "vraiment ends in -ment, but it usually goes in the middle."
     },
     {
       "id": "adv-12",
@@ -452,7 +528,9 @@
         "Il a parlé lentement."
       ],
       "translation": "他說得很慢",
-      "explanation": "-ment 長副詞放在過去分詞後面。"
+      "translation_en": "He spoke slowly",
+      "explanation": "-ment 長副詞放在過去分詞後面。",
+      "explanation_en": "Long -ment adverbs go after the past participle."
     },
     {
       "id": "adv-13",
@@ -464,7 +542,9 @@
         "Il va parler lentement."
       ],
       "translation": "他會慢慢說",
-      "explanation": "-ment 長副詞放在原形動詞後面。"
+      "translation_en": "He's going to speak slowly",
+      "explanation": "-ment 長副詞放在原形動詞後面。",
+      "explanation_en": "Long -ment adverbs go after the infinitive."
     },
     {
       "id": "adv-14",
@@ -477,7 +557,9 @@
         "J'ai travaillé hier."
       ],
       "translation": "我昨天工作了",
-      "explanation": "時間副詞 hier 可以放句首，也可以放後面，兩個都對。"
+      "translation_en": "I worked yesterday",
+      "explanation": "時間副詞 hier 可以放句首，也可以放後面，兩個都對。",
+      "explanation_en": "The time adverb hier can start the sentence or go after the verb. Both are correct."
     },
     {
       "id": "adv-15",
@@ -489,7 +571,9 @@
         "J'ai travaillé tard."
       ],
       "translation": "我工作到很晚",
-      "explanation": "tard 是時間副詞，不放中間。"
+      "translation_en": "I worked late",
+      "explanation": "tard 是時間副詞，不放中間。",
+      "explanation_en": "tard is a time adverb, so it doesn't go in the middle."
     },
     {
       "id": "adv-16",
@@ -501,7 +585,9 @@
         "Il va manger ici."
       ],
       "translation": "他要在這裡吃",
-      "explanation": "ici 是地點副詞，不放中間。"
+      "translation_en": "He's going to eat here",
+      "explanation": "ici 是地點副詞，不放中間。",
+      "explanation_en": "ici is an adverb of place, so it doesn't go in the middle."
     },
     {
       "id": "adv-17",
@@ -513,7 +599,9 @@
         "Je ne mange pas souvent ici."
       ],
       "translation": "我不常在這裡吃",
-      "explanation": "否定句裡，副詞通常在 pas 後面。"
+      "translation_en": "I don't often eat here",
+      "explanation": "否定句裡，副詞通常在 pas 後面。",
+      "explanation_en": "In a negative sentence, the adverb usually goes after pas."
     },
     {
       "id": "adv-18",
@@ -525,7 +613,9 @@
         "Je n'ai pas bien dormi."
       ],
       "translation": "我沒睡好",
-      "explanation": "副詞在 pas 後面，也在過去分詞前面。"
+      "translation_en": "I didn't sleep well",
+      "explanation": "副詞在 pas 後面，也在過去分詞前面。",
+      "explanation_en": "The adverb goes after pas and before the past participle."
     },
     {
       "id": "adv-19",
@@ -537,7 +627,9 @@
         "Je ne vais pas bien dormir."
       ],
       "translation": "我不會睡得好",
-      "explanation": "副詞在 pas 後面，也在原形動詞前面。"
+      "translation_en": "I'm not going to sleep well",
+      "explanation": "副詞在 pas 後面，也在原形動詞前面。",
+      "explanation_en": "The adverb goes after pas and before the infinitive."
     },
     {
       "id": "adv-20",
@@ -549,7 +641,9 @@
         "Il est très grand."
       ],
       "translation": "他很高",
-      "explanation": "修飾形容詞時，副詞放在它前面。"
+      "translation_en": "He is very tall",
+      "explanation": "修飾形容詞時，副詞放在它前面。",
+      "explanation_en": "An adverb goes before the adjective it modifies."
     },
     {
       "id": "adv-21",
@@ -561,7 +655,9 @@
         "Tu parles trop vite."
       ],
       "translation": "你說得太快",
-      "explanation": "修飾另一個副詞時，放在它前面。"
+      "translation_en": "You speak too fast",
+      "explanation": "修飾另一個副詞時，放在它前面。",
+      "explanation_en": "An adverb goes before the other adverb it modifies."
     },
     {
       "id": "adj-01",
@@ -573,7 +669,9 @@
         "une voiture rouge"
       ],
       "translation": "一輛紅色的車",
-      "explanation": "顏色放在名詞後面。"
+      "translation_en": "a red car",
+      "explanation": "顏色放在名詞後面。",
+      "explanation_en": "Colours go after the noun."
     },
     {
       "id": "adj-02",
@@ -585,7 +683,9 @@
         "un film français"
       ],
       "translation": "一部法國電影",
-      "explanation": "國籍放在名詞後面。"
+      "translation_en": "a French film",
+      "explanation": "國籍放在名詞後面。",
+      "explanation_en": "Nationalities go after the noun."
     },
     {
       "id": "adj-03",
@@ -597,7 +697,9 @@
         "une table ronde"
       ],
       "translation": "一張圓桌",
-      "explanation": "形狀放在名詞後面。"
+      "translation_en": "a round table",
+      "explanation": "形狀放在名詞後面。",
+      "explanation_en": "Shapes go after the noun."
     },
     {
       "id": "adj-04",
@@ -609,7 +711,9 @@
         "une étudiante intelligente"
       ],
       "translation": "一位聰明的學生",
-      "explanation": "較長的形容詞通常放在名詞後面。"
+      "translation_en": "an intelligent student",
+      "explanation": "較長的形容詞通常放在名詞後面。",
+      "explanation_en": "Longer adjectives usually go after the noun."
     },
     {
       "id": "adj-05",
@@ -621,7 +725,9 @@
         "une petite maison"
       ],
       "translation": "一間小房子",
-      "explanation": "BAGS 的 S：大小放前面。"
+      "translation_en": "a small house",
+      "explanation": "BAGS 的 S：大小放前面。",
+      "explanation_en": "S in BAGS: size goes before the noun."
     },
     {
       "id": "adj-06",
@@ -633,7 +739,9 @@
         "un bon restaurant"
       ],
       "translation": "一家好餐廳",
-      "explanation": "BAGS 的 G：好壞放前面。"
+      "translation_en": "a good restaurant",
+      "explanation": "BAGS 的 G：好壞放前面。",
+      "explanation_en": "G in BAGS: goodness goes before the noun."
     },
     {
       "id": "adj-07",
@@ -645,7 +753,9 @@
         "une jolie robe"
       ],
       "translation": "一件漂亮的洋裝",
-      "explanation": "BAGS 的 B：美醜放前面。"
+      "translation_en": "a pretty dress",
+      "explanation": "BAGS 的 B：美醜放前面。",
+      "explanation_en": "B in BAGS: beauty goes before the noun."
     },
     {
       "id": "adj-08",
@@ -657,7 +767,9 @@
         "un nouveau professeur"
       ],
       "translation": "一位新老師",
-      "explanation": "BAGS 的 A：年齡、新舊放前面。"
+      "translation_en": "a new teacher",
+      "explanation": "BAGS 的 A：年齡、新舊放前面。",
+      "explanation_en": "A in BAGS: age, including new and old, goes before the noun."
     },
     {
       "id": "adj-09",
@@ -669,7 +781,9 @@
         "un vieux livre"
       ],
       "translation": "一本舊書",
-      "explanation": "BAGS 的 A：年齡、新舊放前面。"
+      "translation_en": "an old book",
+      "explanation": "BAGS 的 A：年齡、新舊放前面。",
+      "explanation_en": "A in BAGS: age, including new and old, goes before the noun."
     },
     {
       "id": "adj-10",
@@ -681,7 +795,9 @@
         "un gros chat"
       ],
       "translation": "一隻胖貓",
-      "explanation": "BAGS 的 S：大小放前面。"
+      "translation_en": "a fat cat",
+      "explanation": "BAGS 的 S：大小放前面。",
+      "explanation_en": "S in BAGS: size goes before the noun."
     },
     {
       "id": "adj-11",
@@ -693,7 +809,9 @@
         "un petit restaurant français"
       ],
       "translation": "一家法國小餐廳",
-      "explanation": "petit 屬於 BAGS 放前面，français 是國籍放後面。"
+      "translation_en": "a small French restaurant",
+      "explanation": "petit 屬於 BAGS 放前面，français 是國籍放後面。",
+      "explanation_en": "petit is a BAGS adjective, so it goes before. français is a nationality, so it goes after."
     },
     {
       "id": "adj-12",
@@ -705,7 +823,9 @@
         "Elle sera contente."
       ],
       "translation": "她會很高興",
-      "explanation": "形容詞在 être 後面，只有 être 隨時態變化。"
+      "translation_en": "She will be happy",
+      "explanation": "形容詞在 être 後面，只有 être 隨時態變化。",
+      "explanation_en": "The adjective goes after être. Only être changes with the tense."
     },
     {
       "id": "adj-13",
@@ -717,7 +837,9 @@
         "mon ancien prof"
       ],
       "translation": "我以前的老師",
-      "explanation": "ancien 在名詞前是「以前的」，在名詞後是「古老的」。"
+      "translation_en": "my former teacher",
+      "explanation": "ancien 在名詞前是「以前的」，在名詞後是「古老的」。",
+      "explanation_en": "Before the noun, ancien means \"former\". After it, it means \"old, antique\"."
     },
     {
       "id": "adj-14",
@@ -729,7 +851,9 @@
         "un meuble ancien"
       ],
       "translation": "一件古老的家具",
-      "explanation": "ancien 在名詞後是「古老的」。"
+      "translation_en": "an antique piece of furniture",
+      "explanation": "ancien 在名詞後是「古老的」。",
+      "explanation_en": "After the noun, ancien means \"old, antique\"."
     },
     {
       "id": "adj-15",
@@ -741,7 +865,9 @@
         "un sac cher"
       ],
       "translation": "一個昂貴的包包",
-      "explanation": "cher 在名詞後是「昂貴的」，在名詞前是「親愛的」。"
+      "translation_en": "an expensive bag",
+      "explanation": "cher 在名詞後是「昂貴的」，在名詞前是「親愛的」。",
+      "explanation_en": "After the noun, cher means \"expensive\". Before it, it means \"dear\"."
     },
     {
       "id": "adj-16",
@@ -753,7 +879,9 @@
         "mon cher ami"
       ],
       "translation": "我親愛的朋友",
-      "explanation": "cher 在名詞前是「親愛的」。"
+      "translation_en": "my dear friend",
+      "explanation": "cher 在名詞前是「親愛的」。",
+      "explanation_en": "Before the noun, cher means \"dear\"."
     },
     {
       "id": "adj-17",
@@ -765,7 +893,9 @@
         "une chambre propre"
       ],
       "translation": "一間乾淨的房間",
-      "explanation": "propre 在名詞後是「乾淨的」。"
+      "translation_en": "a clean room",
+      "explanation": "propre 在名詞後是「乾淨的」。",
+      "explanation_en": "After the noun, propre means \"clean\"."
     },
     {
       "id": "adj-18",
@@ -777,124 +907,156 @@
         "ma propre chambre"
       ],
       "translation": "我自己的房間",
-      "explanation": "propre 在名詞前是「自己的」。"
+      "translation_en": "my own room",
+      "explanation": "propre 在名詞前是「自己的」。",
+      "explanation_en": "Before the noun, propre means \"own\"."
     },
     {
       "id": "mix-01",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成 passé composé：Je dors bien.",
+      "question_en": "Change to the passé composé: Je dors bien.",
       "options": [
         "J'ai bien dormi.",
         "Je bien ai dormi.",
         "Bien j'ai dormi."
       ],
       "answer": "J'ai bien dormi.",
-      "explanation": "bien 從動詞後面移到兩個動詞部分中間。"
+      "explanation": "bien 從動詞後面移到兩個動詞部分中間。",
+      "explanation_en": "bien moves from after the verb to between its two parts."
     },
     {
       "id": "mix-02",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成 futur proche：Je dors mal.",
+      "question_en": "Change to the futur proche: Je dors mal.",
       "options": [
         "Je vais mal dormir.",
         "Je mal vais dormir.",
         "Mal je vais dormir."
       ],
       "answer": "Je vais mal dormir.",
-      "explanation": "mal 放在 aller 和原形動詞中間。"
+      "explanation": "mal 放在 aller 和原形動詞中間。",
+      "explanation_en": "mal goes between aller and the infinitive."
     },
     {
       "id": "mix-03",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成 imparfait：J'ai souvent mangé ici.",
+      "question_en": "Change to the imparfait: J'ai souvent mangé ici.",
       "options": [
         "Je mangeais souvent ici.",
         "Je souvent mangeais ici.",
         "J'ai souvent mangeais ici."
       ],
       "answer": "Je mangeais souvent ici.",
-      "explanation": "動詞變回一個字，souvent 回到動詞後面。"
+      "explanation": "動詞變回一個字，souvent 回到動詞後面。",
+      "explanation_en": "The verb is one word again, so souvent goes back to after it."
     },
     {
       "id": "mix-04",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成 passé composé：Il travaille tard.",
+      "question_en": "Change to the passé composé: Il travaille tard.",
       "options": [
         "Il a travaillé tard.",
         "Il a tard travaillé.",
         "Il tard a travaillé."
       ],
       "answer": "Il a travaillé tard.",
-      "explanation": "tard 是時間副詞，不放中間。"
+      "explanation": "tard 是時間副詞，不放中間。",
+      "explanation_en": "tard is a time adverb, so it doesn't go in the middle."
     },
     {
       "id": "mix-05",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成否定：J'ai bien mangé.",
+      "question_en": "Make it negative: J'ai bien mangé.",
       "options": [
         "Je n'ai pas bien mangé.",
         "Je n'ai bien pas mangé.",
         "Je bien n'ai pas mangé."
       ],
       "answer": "Je n'ai pas bien mangé.",
-      "explanation": "bien 在 pas 後面、過去分詞前面。"
+      "explanation": "bien 在 pas 後面、過去分詞前面。",
+      "explanation_en": "bien goes after pas and before the past participle."
     },
     {
       "id": "mix-06",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成 futur simple：Elle est contente.",
+      "question_en": "Change to the futur simple: Elle est contente.",
       "options": [
         "Elle sera contente.",
         "Elle contente sera.",
         "Elle va contente."
       ],
       "answer": "Elle sera contente.",
-      "explanation": "只有 être 改變，contente 留在原位。"
+      "explanation": "只有 être 改變，contente 留在原位。",
+      "explanation_en": "Only être changes. contente stays where it is."
     },
     {
       "id": "mix-07",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "改成 passé composé：Je mange souvent dans un petit restaurant français.",
+      "question_en": "Change to the passé composé: Je mange souvent dans un petit restaurant français.",
       "options": [
         "J'ai souvent mangé dans un petit restaurant français.",
         "J'ai souvent mangé dans un français restaurant petit.",
         "Je souvent ai mangé dans un petit restaurant français."
       ],
       "answer": "J'ai souvent mangé dans un petit restaurant français.",
-      "explanation": "souvent 移到中間，petit 和 français 都不動。"
+      "explanation": "souvent 移到中間，petit 和 français 都不動。",
+      "explanation_en": "souvent moves to the middle. petit and français don't move."
     },
     {
       "id": "mix-08",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "「mon ancien prof」是什麼意思？",
+      "question_en": "What does \"mon ancien prof\" mean?",
       "options": [
         "我以前的老師",
         "我年紀很大的老師",
         "研究古代的老師"
       ],
+      "options_en": [
+        "my former teacher",
+        "my elderly teacher",
+        "my ancient history teacher"
+      ],
       "answer": "我以前的老師",
-      "explanation": "ancien 在名詞前面是「以前的」。"
+      "answer_en": "my former teacher",
+      "explanation": "ancien 在名詞前面是「以前的」。",
+      "explanation_en": "Before the noun, ancien means \"former\"."
     },
     {
       "id": "mix-09",
       "category": "tense_and_meaning",
       "type": "choice",
       "question": "「ma propre chambre」是什麼意思？",
+      "question_en": "What does \"ma propre chambre\" mean?",
       "options": [
         "我自己的房間",
         "我乾淨的房間",
         "我適合的房間"
       ],
+      "options_en": [
+        "my own room",
+        "my clean room",
+        "the right room for me"
+      ],
       "answer": "我自己的房間",
-      "explanation": "propre 在名詞前面是「自己的」。"
+      "answer_en": "my own room",
+      "explanation": "propre 在名詞前面是「自己的」。",
+      "explanation_en": "Before the noun, propre means \"own\"."
     }
   ]
 }
